@@ -14,7 +14,7 @@ To install the compiler, run the command `npm i -g @wolfe-labs/du-luac`, it will
 
 ### Experimenting Development Versions
 
-To try out a development version that is not on NPM, you can install directly from Git, just follow the on [Installing or Building from Git](Installing-or-Building-from-Git) and you should be good to go!
+To try out a development version that is not on NPM, you can install directly from Git, just follow the guide on [Installing or Building from Git](Installing-or-Building-from-Git) and you should be good to go!
 
 Be wary that you **will** end up encountering incomplete stuff and bugs when doing this, so this is not very recommended for working with production projects.
 
