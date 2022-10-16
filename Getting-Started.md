@@ -36,7 +36,7 @@ To build your project, along with all of its entry-points and build targets, run
 
 Optionally, you can copy the resulting JSON automatic configuration into your system's clipboard by adding the `--copy=target/build`, where *target* is the build target name and *build* is the entry-point name. You can also completely omit the build target and only include the build name, in that case, you can do it with just `--copy=build`.
 
-## Adding a new entry-point (script)
+## Adding a new Entry-Point
 
 In the CLI, each entry-point is an individual script that you are going to use for a different Control Unit or Render Script. For example, if you create a project for a new ship, you can have a main flight script that will be used on the flight seat, with another separate script for managing the cargo and a Render Script to display the cargo contents into a screen. Each of those would be a different entry-point in the project's perspective.
 
@@ -47,3 +47,9 @@ To add a new Control Unit script, run `du-lua script-add your-script-name` where
 Render Scripts don't share the same functions and APIs as Control Units, which means that even though your syntax highlighter/auto-complete will show those APIs while editing the Lua files, they won't be available in-game. This happens because the Codex file seems to be used everywhere on the project, with no distinctions between entry-point types.
 
 Also, keep in mind that link detection and event handlers are not included by default on Render Scripts, as those are special cases where we have very strict size limits on how much code can be used per screen.
+
+## Adding a new Build Target
+
+You might want to have different versions of your builds for different ends. For example, a development version with non-minified code is very useful for testing and debugging, while a minified version of your code might be useful for production use. For those cases, you might want different build targets in your project. Those are defined under the `targets` field of the project file, and can be created by running `du-lua target-add` and following the prompt.
+
+After a new build target is created and the build command is executed, you will have a new directory under the output directory, with the resulting files for that specific build target. You can enable things such as minification for individual targets, too.
