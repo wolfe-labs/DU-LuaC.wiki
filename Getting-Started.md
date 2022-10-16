@@ -35,3 +35,15 @@ You can start writing your code into the *main.lua* file, by default it comes wi
 To build your project, along with all of its entry-points and build targets, run the command `du-lua build`.
 
 Optionally, you can copy the resulting JSON automatic configuration into your system's clipboard by adding the `--copy=target/build`, where *target* is the build target name and *build* is the entry-point name. You can also completely omit the build target and only include the build name, in that case, you can do it with just `--copy=build`.
+
+## Adding a new entry-point (script)
+
+In the CLI, each entry-point is an individual script that you are going to use for a different Control Unit or Render Script. For example, if you create a project for a new ship, you can have a main flight script that will be used on the flight seat, with another separate script for managing the cargo and a Render Script to display the cargo contents into a screen. Each of those would be a different entry-point in the project's perspective.
+
+To add a new Control Unit script, run `du-lua script-add your-script-name` where `your-script-name` is an unique identifier for that entry-point. You can also add a Render Script entry-point by using `du-lua script-add-screen your-script-name` instead. This will add a new entry into the `builds` section of your project file, along with the corresponding Lua file inside your source directory. On compilation time, you should also see new output files being generated, corresponding to the new entry-point added.
+
+### A quick note about Render Scripts
+
+Render Scripts don't share the same functions and APIs as Control Units, which means that even though your syntax highlighter/auto-complete will show those APIs while editing the Lua files, they won't be available in-game. This happens because the Codex file seems to be used everywhere on the project, with no distinctions between entry-point types.
+
+Also, keep in mind that link detection and event handlers are not included by default on Render Scripts, as those are special cases where we have very strict size limits on how much code can be used per screen.
