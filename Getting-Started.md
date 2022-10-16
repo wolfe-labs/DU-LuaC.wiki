@@ -53,3 +53,23 @@ Also, keep in mind that link detection and event handlers are not included by de
 You might want to have different versions of your builds for different ends. For example, a development version with non-minified code is very useful for testing and debugging, while a minified version of your code might be useful for production use. For those cases, you might want different build targets in your project. Those are defined under the `targets` field of the project file, and can be created by running `du-lua target-add` and following the prompt.
 
 After a new build target is created and the build command is executed, you will have a new directory under the output directory, with the resulting files for that specific build target. You can enable things such as minification for individual targets, too.
+
+## Defining Linked Elements
+
+You can pre-define which elements will be linked to each of your entry-points by running `du-lua script-link your-script-name` where `your-script-name` is the unique name of that entry-point/script. After you declare a linked element on your project, you will be able to add event handlers to it.
+
+**Important Note:** Those elements must be declared in the exact same order as they will be used linked in-game, as we need to specify them in that order when generating the JSON/YAML output files for each Control Unit, otherwise event handlers will not work. This is not the case with auto-config (CONF) files, as they allow for automatic linking of elements in the right order.
+
+### Handling/Listening to Linked Element Events
+
+After you declared a linked element on your project, you will be able to add event handlers to it by using the CLI's built-in events helper. Let's say you're listening to the `onInputText` event from the `system` slot and printing it back to the user:
+```lua
+system:onEvent('onInputText', function (self, text)
+  -- Writes what was received
+  system.print('You said: ' .. text)
+end)
+```
+
+On the example above, we're passing an anonymous function as the event handler. That function takes two arguments:
+- `self` is a reference back to the original `system` object. This argument is always present for all events and allows you to have a single function handling all events for all elements while still "knowing" which element emitted that specific event.
+- `text` is the text that was input by the user, which in-game corresponds to the first argument from `onInputText`.
