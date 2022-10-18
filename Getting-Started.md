@@ -73,3 +73,19 @@ end)
 On the example above, we're passing an anonymous function as the event handler. That function takes two arguments:
 - `self` is a reference back to the original `system` object. This argument is always present for all events and allows you to have a single function handling all events for all elements while still "knowing" which element emitted that specific event.
 - `text` is the text that was input by the user, which in-game corresponds to the first argument from `onInputText`.
+
+## Importing and Using External Libraries
+
+To make it easier working with very large projects, the CLI has support for importing external Lua from a few different sources:
+
+1. Another CLI project, be it local or remote
+2. Another Lua project, without any kind of project, also local and remote
+3. A local file from your `LUA_PATH` environment variable
+
+For CLI and Lua projects, you can use the command `du-lua import` followed by a path either to the local directory where those files are located, or a remote Git repository. When using Git, you are required to have it installed on your system, as everything is done via the native Git client. You must also check whether you're using HTTPS or SSH Git paths, as private repositories usually require the latter.
+
+After importing those projects, you should be able to access files within them with the syntax `local my_api = require('PackageName:path/to/file')`, where `PackageName` is the library name on your project file, and `path/to/file` is the desired file from that package.
+
+When using Git you have the benefit of being able to work from muitple computers as not only the code is saved somewhere shared with multiple people, but the Git repository data is also stored into the project file and is automatically downloaded whenever needed.
+
+For `LUA_PATH` files, as far as they exist and no other file exists with that name, you should be able to use them. So for example, if you have `/home/wolfe/lua/?.lua` in your path, and a file called `something.lua` inside that directory, just calling `local thing = require('something')` will be enough to find it, as far you don't have another file called `something.lua` on your source directory.
