@@ -61,3 +61,43 @@ There are extra options for the builds that might be removed in the future, so p
 Those refer to a linked element on your script. As you can see on the example above, we have a linked element with the name `screen_main`, of the type `screen`. This tells the CLI to add a slot for that screen on the output files and also to include any events available to screens.
 
 The values for the `type` field are internal to the CLI only as of now, but you can view a full list when [adding a new linked element with the CLI](Getting-Started#defining-linked-elements).
+
+### Build Targets
+
+With the file above you still won't get any output files. The reason for that is that we don't have any build targets set yet. They are defined under the `targets` field:
+
+```json
+{
+  "name": "@your-github/your-repo",
+  "sourcePath": "src",
+  "outputPath": "out",
+  "builds": {
+    "control_panel": {
+      "name": "control_panel",
+      "type": "control",
+      "title": "Wolfe's Control Panel",
+      "slots": {
+        "screen_main": {
+          "type": "screen"
+        },
+      }
+    }
+  },
+  "targets": {
+    "development": {
+      "name": "development",
+      "minify": false
+    },
+    "production": {
+      "name": "production",
+      "minify": true
+    }
+  }
+}
+```
+
+Here in the example we have two build targets:
+- `development` which has code minification disabled for better debugging
+- `production` which has code minification enabled for better output sizes
+
+When you build the project, you will have two output directories, one for each of the build targets, along with its respective files.
