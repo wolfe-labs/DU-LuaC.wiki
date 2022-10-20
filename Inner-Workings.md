@@ -28,6 +28,7 @@ If we add a build to our project, here's how it looks like:
   "builds": {
     "control_panel": {
       "name": "control_panel",
+      "type": "control",
       "title": "Wolfe's Control Panel",
       "slots": {
         "screen_main": {
@@ -42,11 +43,18 @@ If we add a build to our project, here's how it looks like:
 As you can see, our build has 4 options:
 
 - `name` refers to the build's internal identifier within the CLI, it should always match the key of that entry within the `builds` field
+- `type` refers to the build's internal type, which can be either `control` for normal Control Units or `screen` for Render Scripts, it changes how the script and external files are processed internally
 - `title` is an optional field which defines how your script will be named when applying an auto-config from within DU
 - `slots` refers to the elements linked to that Control Unit, it's order-sensitive to the linking order in-game, so be careful when setting those
 - `compress` is an optional field which enables a very basic form of compression on the resulting Lua, this is a bit experimental for the time being
 
 You can read on [how to add a new entry-point](Getting-Started#adding-a-new-entry-point) on the Getting Started guide.
+
+There are extra options for the builds that might be removed in the future, so please don't rely on them, as they are now based on the value of `type` instead:
+
+- `noEvents` will disable the generation of event handling helpers
+- `noHelpers` will disable the generation of internal compiler helpers such as tools to find links
+- `noPreload` will disable the generation of `package.preload` when a valid require is found, inlines the code instead
 
 ### Linked Elements, or Slots
 
