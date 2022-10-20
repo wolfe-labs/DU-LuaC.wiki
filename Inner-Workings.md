@@ -101,3 +101,13 @@ Here in the example we have two build targets:
 - `production` which has code minification enabled for better output sizes
 
 When you build the project, you will have two output directories, one for each of the build targets, along with its respective files.
+
+### Libraries
+
+Finally, libraries are available under the `libs` field. Those **should not be added manually**, as the CLI does internal processing to detect which kind of library you are importing into your project and how to properly find its files. You can add them [via the import command](Getting-Started#importing-and-using-external-libraries).
+
+As of now, there's no proper package management or online listing with compatible packages, so libraries are very early stage yet. Using them for your own projects is fine, but might not be ideal importing too many external projects, as there's no guarantee if they can or not interact with each other.
+
+#### Disabling errors from the built-in DU libraries
+
+When working with libraries that are built-in on Dual Universe, such as CPML, PL, Event, etc, you might find the compiler throwing out warnings about requires not being found. To counter that, you can mark those libraries as "internal" in your project file, by running `du-lua ignore-native-libraries`, those warnings will be converted to normal status messages and won't show when filtering log output to warning + errors.
