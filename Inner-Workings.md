@@ -1,0 +1,55 @@
+This page explains a bit how the CLI works and what each part of the `project.json` file means.
+
+## The Project File
+
+This is where everything from your project that's relevant to the CLI is located. It defines everything from the name of your project to which files are connected to Control Units and how they are linked to elements.
+
+The most minimal project file one can create is this, it does absolutely nothing and does not build into anything either:
+
+```json
+{
+  "name": "@your-github/your-repo",
+  "sourcePath": "src",
+  "outputPath": "out"
+}
+```
+
+### Entry-points, also known as Builds
+
+Those are the first key to properly doing anything with the CLI. Each "build", as they are called internally, refers to a individual Control Unit script on your project. They are individually processed by the CLI when the build command is executed, and all required files are loaded based on them.
+
+If we add a build to our project, here's how it looks like:
+
+```json
+{
+  "name": "@your-github/your-repo",
+  "sourcePath": "src",
+  "outputPath": "out",
+  "builds": {
+    "control_panel": {
+      "name": "control_panel",
+      "title": "Wolfe's Control Panel",
+      "slots": {
+        "screen_main": {
+          "type": "screen"
+        },
+      }
+    }
+  }
+}
+```
+
+As you can see, our build has 4 options:
+
+- `name` refers to the build's internal identifier within the CLI, it should always match the key of that entry within the `builds` field
+- `title` is an optional field which defines how your script will be named when applying an auto-config from within DU
+- `slots` refers to the elements linked to that Control Unit, it's order-sensitive to the linking order in-game, so be careful when setting those
+- `compress` is an optional field which enables a very basic form of compression on the resulting Lua, this is a bit experimental for the time being
+
+You can read on [how to add a new entry-point](Getting-Started#adding-a-new-entry-point) on the Getting Started guide.
+
+### Linked Elements, or Slots
+
+Those refer to a linked element on your script. As you can see on the example above, we have a linked element with the name `screen_main`, of the type `screen`. This tells the CLI to add a slot for that screen on the output files and also to include any events available to screens.
+
+The values for the `type` field are internal to the CLI only as of now, but you can view a full list when [adding a new linked element with the CLI](Getting-Started#defining-linked-elements).
